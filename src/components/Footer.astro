@@ -1,0 +1,14 @@
+---
+import { site } from "@/content/site";
+import { t } from "@/lib/i18n";
+import { u } from "@/lib/url";
+---
+<footer class="footer tone" data-tone="base">
+  <div class="container footer-inner">
+    <p>{site.anio} {site.nombre} · {t.footer.madeWith} {site.hechoCon}</p>
+    <nav aria-label="Pie de página">
+      <a href={u("#proyectos")}>{t.footer.projects}</a>
+      <a href={site.github} target="_blank" rel="noopener noreferrer">{t.footer.github}</a>
+    </nav>
+  </div>
+</footer>

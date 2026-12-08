@@ -1,0 +1,31 @@
+---
+interface Props { text: string; label: string; copied: string; variant?: "primary" | "ghost" }
+const { text, label, copied, variant = "ghost" } = Astro.props;
+---
+<button type="button" class={`btn${variant === "primary" ? " btn-primary" : ""}`} data-copy={text} data-label={label} data-copied={copied}>
+  <span aria-live="polite">{label}</span>
+</button>
+<script>
+  // Único JS del sitio: copiar correo con feedback.
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = "1";
+    let timer: number | undefined;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy!);
+      } catch {
+        window.location.href = `mailto:${btn.dataset.copy}`;
+        return;
+      }
+      const span = btn.querySelector("span")!;
+      span.textContent = btn.dataset.copied!;
+      btn.classList.add("is-done");
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        span.textContent = btn.dataset.label!;
+        btn.classList.remove("is-done");
+      }, 2200);
+    });
+  });
+</script>

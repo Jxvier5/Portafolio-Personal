@@ -1,0 +1,61 @@
+---
+import { otherProjects } from "@/content/other-projects";
+import { site } from "@/content/site";
+import { t } from "@/lib/i18n";
+import { getProjects } from "@/lib/projects";
+import { u } from "@/lib/url";
+import SectionShell from "./SectionShell.astro";
+import Showcase from "./Showcase.astro";
+import Tags from "./Tags.astro";
+import Button from "./Button.astro";
+
+const projects = getProjects();
+---
+<SectionShell id="proyectos" title={t.sections.projects} page={`2/${site.totalSecciones}`} tone="base">
+  {projects.length > 0 && (
+    <div class="pcards">
+      {projects.map((p) => (
+        <article class="pcard reveal">
+          {p.showcase.length > 0 && <div class="pc-media"><Showcase images={p.showcase} /></div>}
+          <div class="pc-body">
+            <div>
+              <div class="pc-top"><span class="pc-num">{String(p.index + 1).padStart(2, "0")}</span><h3>{p.nombre}</h3></div>
+              <p>{p.resumen}</p>
+            </div>
+            <div class="pc-side">
+              <Tags items={p.miStack} label={t.projects.myStack} />
+              <div class="btn-row" style="margin-top:0">
+                <Button href={u(`proyectos/${p.slug}`)} variant="primary">{t.projects.details}</Button>
+                {p.repo && <Button href={p.repo} external>{t.projects.repo}</Button>}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+
+  {otherProjects.length > 0 && (
+    <div class="subsection" id="otros-proyectos">
+      <div class="rule"></div>
+      <header class="section-head sub">
+        <h3>{t.sections.otherProjects}</h3>
+        <span class="mono chip">2.1</span>
+      </header>
+      <ul>
+        {otherProjects.map((o) => (
+          <li class="row">
+            <div class="row-left">
+              <h4>{o.nombre}</h4>
+              {o.repo && <div class="btn-row"><Button href={o.repo} external>{t.projects.repo}</Button></div>}
+            </div>
+            <div class="row-right">
+              <p>{o.descripcion}</p>
+              <Tags items={o.stack} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</SectionShell>

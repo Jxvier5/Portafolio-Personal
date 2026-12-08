@@ -1,0 +1,21 @@
+---
+import { site } from "@/content/site";
+import { timeline } from "@/content/timeline";
+import { t } from "@/lib/i18n";
+import SectionShell from "./SectionShell.astro";
+---
+<SectionShell id="trayectoria" title={t.sections.timeline} page={`4/${site.totalSecciones}`} tone="base">
+  <ol class="tl">
+    {timeline.map((c) => (
+      <li class={`tl-item reveal${c.actual ? " is-current" : ""}`} aria-current={c.actual ? "step" : undefined}>
+        <span class="mono tl-date">{c.fecha}</span>
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-body">
+          {c.actual && <span class="mono tl-badge">{t.timeline.current}</span>}
+          <h3>{c.titulo}</h3>
+          {c.descripcion && <p>{c.descripcion}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</SectionShell>

@@ -1,0 +1,15 @@
+---
+import Base from "@/layouts/Base.astro";
+import Button from "@/components/Button.astro";
+import { t } from "@/lib/i18n";
+import { u } from "@/lib/url";
+---
+<Base title={t.projects.notFoundTitle}>
+  <div class="tone" data-tone="base">
+    <main class="container detail">
+      <h1>{t.projects.notFoundTitle}</h1>
+      <p class="lead">{t.projects.notFoundText}</p>
+      <div class="btn-row"><Button href={u()} variant="primary">{t.projects.notFoundCta}</Button></div>
+    </main>
+  </div>
+</Base>

@@ -1,0 +1,22 @@
+---
+import { profile } from "@/content/profile";
+import { site } from "@/content/site";
+import { t } from "@/lib/i18n";
+import SectionShell from "./SectionShell.astro";
+import Button from "./Button.astro";
+import CopyButton from "./CopyButton.astro";
+---
+<SectionShell id="contacto" title={t.sections.contact} page={`5/${site.totalSecciones}`} tone="alt">
+  <div class="gborder">
+    <div class="contact-card">
+      <h3>{t.contact.heading}</h3>
+      <p>{profile.contact.invitacion}</p>
+      <p class="email">{site.correo}</p>
+      <div class="btn-row">
+        <CopyButton text={site.correo} label={t.contact.copy} copied={t.contact.copied} variant="primary" />
+        <Button href={site.linkedin} external>{t.hero.linkedin}</Button>
+        <Button href={site.github} external>{t.hero.github}</Button>
+      </div>
+    </div>
+  </div>
+</SectionShell>

@@ -1,0 +1,24 @@
+---
+import { navLinks, navActions } from "@/content/nav";
+import { site } from "@/content/site";
+import { t } from "@/lib/i18n";
+import { u } from "@/lib/url";
+---
+<header class="navbar">
+  <div class="nav-inner">
+    <a href={u()} class="brand" aria-label={site.nombre}>
+      <img src={u("logo.png")} alt="" width="34" height="34" />
+      <span>{site.nombre}</span>
+    </a>
+    <nav class="nav-links" aria-label={t.nav.aria}>
+      {navLinks.map((l, i) => (
+        <a href={u(`#${l.id}`)} class={i === navLinks.length - 1 ? "nav-cta" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    {navActions.length > 0 && (
+      <div class="nav-actions">
+        {navActions.map((a) => (a.href ? <a class="btn" href={a.href}>{a.label}</a> : <button class="btn" type="button">{a.label}</button>))}
+      </div>
+    )}
+  </div>
+</header>

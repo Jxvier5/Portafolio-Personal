@@ -1,0 +1,18 @@
+---
+import { profile } from "@/content/profile";
+import { site } from "@/content/site";
+import { skills } from "@/content/skills";
+import { t } from "@/lib/i18n";
+import SectionShell from "./SectionShell.astro";
+import Tags from "./Tags.astro";
+---
+<SectionShell id="habilidades" title={t.sections.skills} page={`3/${site.totalSecciones}`} tone="alt" intro={profile.skillsIntro}>
+  <ul class="skills">
+    {skills.filter((g) => g.items.length).map((g) => (
+      <li class="row">
+        <h3 class="row-left">{g.categoria}</h3>
+        <div class="row-right"><Tags items={g.items} /></div>
+      </li>
+    ))}
+  </ul>
+</SectionShell>

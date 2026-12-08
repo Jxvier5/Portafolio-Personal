@@ -1,0 +1,23 @@
+---
+interface Props { href: string; class?: string }
+const { href, class: cls = "btn" } = Astro.props;
+---
+<a class={cls} href={href} data-back><slot /></a>
+<script>
+  // Si vienes del Home, vuelve exactamente a donde te quedaste (restaura el scroll).
+  // Si entraste directo al proyecto, va a la sección Proyectos del Home.
+  document.querySelectorAll<HTMLAnchorElement>("[data-back]").forEach((a) => {
+    if (a.dataset.bound) return;
+    a.dataset.bound = "1";
+    a.addEventListener("click", (e) => {
+      try {
+        const ref = new URL(document.referrer);
+        const home = new URL(a.href);
+        if (ref.origin === location.origin && ref.pathname === home.pathname && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      } catch { /* sin referrer: se usa el enlace normal */ }
+    });
+  });
+</script>

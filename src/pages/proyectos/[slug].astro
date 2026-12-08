@@ -1,0 +1,13 @@
+---
+import Base from "@/layouts/Base.astro";
+import ProjectDetail from "@/components/ProjectDetail.astro";
+import { getProject, getProjects } from "@/lib/projects";
+
+export function getStaticPaths() {
+  return getProjects().map((p) => ({ params: { slug: p.slug } }));
+}
+const project = getProject(Astro.params.slug!)!;
+---
+<Base title={`${project.nombre} · Javier Reyes`} description={project.resumen}>
+  <ProjectDetail project={project} />
+</Base>

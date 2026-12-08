@@ -1,0 +1,20 @@
+---
+import { profile } from "@/content/profile";
+import { site } from "@/content/site";
+import { t } from "@/lib/i18n";
+import SectionShell from "./SectionShell.astro";
+import Process from "./Process.astro";
+---
+<SectionShell id="sobre-mi" title={t.sections.about} page={`1/${site.totalSecciones}`} tone="alt">
+  <div class="grid-2">
+    <div class="prose">
+      {profile.about.enfoque.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="gborder">
+      <div class="about-card">
+        <Process />
+        {profile.about.contexto.length > 0 && <ul class="plain-list">{profile.about.contexto.map((p) => <li>{p}</li>)}</ul>}
+      </div>
+    </div>
+  </div>
+</SectionShell>

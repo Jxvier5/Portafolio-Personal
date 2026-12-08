@@ -1,0 +1,125 @@
+---
+import { t } from "@/lib/i18n";
+import { u } from "@/lib/url";
+import type { RProject } from "@/lib/projects";
+import type { RImg } from "@/lib/images";
+import Button from "./Button.astro";
+import BackLink from "./BackLink.astro";
+import Tags from "./Tags.astro";
+import Showcase from "./Showcase.astro";
+
+interface Props { project: RProject }
+const { project: p } = Astro.props;
+const hv = p.hero;
+const blocks = p.bloques.filter((b) => b.titulo);
+const pn = (n: number) => `p.${String(n).padStart(2, "0")}`;
+const withGallery = p.galeria.length > 0;
+const galleryPage = blocks.length + 1;
+const learnedPage = blocks.length + (withGallery ? 2 : 1);
+
+const portraitGroup = (imgs: RImg[]) => imgs.length > 0 && imgs.filter((i) => i.portrait).length > imgs.length / 2;
+const spans = (im: RImg, i: number, all: RImg[]) =>
+  !im.portrait && ((im.w && im.h && im.w / im.h > 2.6) || (i === 0 && all.length % 2 === 1));
+---
+<div class="tone" data-tone="base">
+  <main class="container detail">
+    <BackLink href={u("#proyectos")} class="btn back">← {t.projects.back}</BackLink>
+    <BackLink href={u("#proyectos")} class="btn fab">← {t.projects.others}</BackLink>
+
+    <section class={`detail-top${hv ? " has-visual" : ""}`}>
+      <div>
+        <h1>{p.nombre}</h1>
+        <p class="lead">{p.resumen}</p>
+        {p.miStack.length > 0 && <div class="stack-group"><h2 class="label">{t.projects.myStack}</h2><Tags items={p.miStack} /></div>}
+        {p.stackCompleto && p.stackCompleto.length > 0 && (
+          <div class="stack-group">
+            <h2 class="label">{t.projects.systemStack}</h2>
+            <Tags items={p.stackCompleto} />
+            <p class="note">{t.projects.stackNote}</p>
+          </div>
+        )}
+        {p.repo && <div class="btn-row"><Button href={p.repo} external>{t.projects.repo}</Button></div>}
+      </div>
+
+      {hv && (
+        <div class="visual-card">
+          {hv.imagenes.length > 0
+            ? <Showcase images={hv.imagenes} hero />
+            : hv.flujo && (
+              <>
+                <h2 class="label">{hv.flujo.titulo}</h2>
+                <ol class="flow">
+                  {hv.flujo.pasos.map((s) => <li><strong>{s.titulo}</strong>{s.detalle && <span>{s.detalle}</span>}</li>)}
+                </ol>
+              </>
+            )}
+        </div>
+      )}
+    </section>
+
+    {p.meta.length > 0 && (
+      <dl class="meta-row">
+        {p.meta.filter((m) => m.value).map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+      </dl>
+    )}
+
+    {blocks.map((b, i) => (
+      <section class="block">
+        <header class="block-head">
+          <span class="mono chip">{pn(i + 1)}</span>
+          {b.autoria && <span class={`badge ${b.autoria}`}>{b.autoria === "mio" ? t.projects.mine : t.projects.team}</span>}
+          <h2>{b.titulo}</h2>
+        </header>
+        <div class="block-body">
+          {b.texto?.map((x) => <p>{x}</p>)}
+          {b.pasos && b.pasos.length > 0 && (
+            <ol class="steps">
+              {b.pasos.map((s, n) => (
+                <li class="step reveal"><span class="step-n">{String(n + 1).padStart(2, "0")}</span><h3>{s.titulo}</h3><p>{s.detalle}</p></li>
+              ))}
+            </ol>
+          )}
+          {b.puntos && b.puntos.length > 0 && <ul class="plain-list">{b.puntos.map((x) => <li>{x}</li>)}</ul>}
+          {b.decisiones && b.decisiones.length > 0 && (
+            <div class="decisions">{b.decisiones.map((d) => <div class="decision"><h3>{d.titulo}</h3><p>{d.detalle}</p></div>)}</div>
+          )}
+          {b.imagenes.length > 0 && (
+            <div class={`shots${portraitGroup(b.imagenes) ? " portrait" : ""}`}>
+              {b.imagenes.map((im, k) => (
+                <figure class={`shot${spans(im, k, b.imagenes) && !portraitGroup(b.imagenes) ? " span" : ""}`} style={im.w ? `--nw:${im.w}px` : undefined}>
+                  <img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                  {im.caption && <figcaption>{im.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    ))}
+
+    {withGallery && (
+      <section class="block">
+        <header class="block-head"><span class="mono chip">{pn(galleryPage)}</span><h2>{t.gallery.title}</h2></header>
+        <div class="block-body">
+          <div class={`shots${portraitGroup(p.galeria) ? " portrait" : ""}`}>
+            {p.galeria.map((im) => (
+              <figure class="shot"><img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" /><figcaption>{im.caption}</figcaption></figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  {p.aprendizajes && p.aprendizajes.length > 0 && (
+    <section class="learned tone" data-tone="alt">
+      <div class="container">
+        <header class="block-head">
+          <span class="mono chip">{pn(learnedPage)}</span>
+          <h2>{t.projects.learned}</h2>
+        </header>
+        <ul class="plain-list" style="max-width:70ch">{p.aprendizajes.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+  )}
+</div>

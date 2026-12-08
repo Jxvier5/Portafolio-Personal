@@ -1,0 +1,141 @@
+/* ÚNICO lugar para colores, sombras, bordes, radios, tipografías y movimiento.
+   Tema claro por defecto. Tema oscuro opcional: <html data-theme="dark">. */
+:root {
+  color-scheme: light;
+
+  /* Tipografía: display serif para títulos · sans para lectura · mono para metadatos */
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Bricolage Grotesque Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --display-style: normal;      
+
+  /* Lienzo y superficies (neutros cálidos) */
+  --canvas: #f7f3ec;
+  --canvas-alt: #f1ebe1;
+  --tone-mix: 80%;              /* cuánto tapa cada sección al fondo con aurora */
+  --surface: rgba(255, 255, 255, 0.6);
+  --surface-solid: #fffdf9;
+  --surface-hover: rgba(255, 255, 255, 0.9);
+  --surface-glass: rgba(255, 253, 249, 0.92);
+  --surface-glass-strong: rgba(255, 253, 249, 0.94);
+  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  --media-bg: #f3ede4;
+  --chip-bg: rgba(255, 255, 255, 0.5);
+  --hover-bg: rgba(30, 20, 40, 0.05);
+
+  /* Texto */
+  --text: #1e1a24;
+  --text-muted: #5d5667;
+  --text-subtle: #766e82;
+
+  /* Bordes */
+  --border: rgba(30, 20, 40, 0.08);
+  --border-strong: rgba(30, 20, 40, 0.14);
+  --border-hover: rgba(30, 20, 40, 0.26);
+  --frame: rgba(30, 20, 40, 0.14);       /* marco 1px de capturas */
+
+  /* Acento: ámbar → coral → violeta */
+  --accent: #e8573a;
+  --accent-hover: #d6472b;
+  --accent-2: #c77a12;
+  --accent-3: #7a5af0;
+  --accent-ink: #9a5800;                 /* ámbar legible para micro-texto (contraste AA) */
+  --accent-rgb: 232, 87, 58;
+  --accent-2-rgb: 230, 160, 60;
+  --accent-3-rgb: 122, 90, 240;
+  --accent-soft: rgba(var(--accent-rgb), 0.1);
+  --accent-border: rgba(var(--accent-rgb), 0.4);
+  --on-accent: #ffffff;
+  --done-bg: rgba(var(--accent-3-rgb), 0.12);
+  --done-border: rgba(var(--accent-3-rgb), 0.45);
+  --done-text: #5b3fd1;
+  --ring: rgba(var(--accent-rgb), 0.45);
+  --gradient: linear-gradient(115deg, #f0a032 0%, var(--accent) 45%, var(--accent-3) 100%);
+  --gradient-border: linear-gradient(140deg, rgba(var(--accent-2-rgb), 0.55), rgba(var(--accent-rgb), 0.25) 40%, rgba(var(--accent-3-rgb), 0.5));
+
+  /* Fondo con auroras (estático: sin animación) */
+  --aurora-1: rgba(var(--accent-rgb), 0.12);
+  --aurora-2: rgba(var(--accent-3-rgb), 0.12);
+  --aurora-3: rgba(var(--accent-2-rgb), 0.12);
+
+  /* Sombras */
+  --shadow-color: 40, 25, 50;
+  --shadow-xs: 0 1px 2px rgba(var(--shadow-color), 0.08);
+  --shadow-sm: 0 2px 6px rgba(var(--shadow-color), 0.06), 0 10px 24px -12px rgba(var(--shadow-color), 0.18);
+  --shadow-md: 0 4px 10px rgba(var(--shadow-color), 0.05), 0 24px 48px -20px rgba(var(--shadow-color), 0.22);
+  --shadow-lg: 0 6px 14px rgba(var(--shadow-color), 0.06), 0 34px 70px -24px rgba(var(--shadow-color), 0.28), 0 0 60px -20px rgba(var(--accent-rgb), 0.18);
+  --shadow-shot: 0 20px 50px -18px rgba(var(--shadow-color), 0.35);
+  --glow: 0 0 0 1px rgba(var(--accent-rgb), 0.25), 0 10px 30px -8px rgba(var(--accent-rgb), 0.45);
+  --glow-strong: 0 0 0 1px rgba(var(--accent-2-rgb), 0.5), 0 16px 40px -10px rgba(var(--accent-rgb), 0.6);
+  --glow-dot: 0 0 10px rgba(var(--accent-rgb), 0.5);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --icon-shadow: drop-shadow(0 6px 18px rgba(var(--accent-rgb), 0.3));
+
+  /* Forma y ritmo */
+  --radius-card: 22px;
+  --radius-md: 12px;
+  --radius-sm: 999px;
+  --radius-pill: 999px;
+  --container: 1180px;
+  --edge: 16px;                 /* margen lateral del navbar flotante */
+  --btn-pad: 0.8rem 1.25rem;
+
+  /* Movimiento (solo transform/opacity/color: ligero) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.25s;
+  --dur: 0.4s;
+  --dur-slow: 0.6s;
+  --dur-enter: 0.8s;
+  --lift: -6px;
+  --lift-sm: -2px;
+}
+
+/* Variación tonal por sección (mismo estilo, solo cambia el lienzo) */
+[data-tone="base"] { --bg: var(--canvas); }
+[data-tone="alt"] { --bg: var(--canvas-alt); }
+
+/* Tema oscuro: grafito cálido, misma jerarquía */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0d0c12;
+  --canvas-alt: #121019;
+  --tone-mix: 70%;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-solid: #17151f;
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-glass: rgba(18, 16, 25, 0.9);
+  --surface-glass-strong: rgba(18, 16, 25, 0.92);
+  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  --media-bg: #0f0d15;
+  --chip-bg: rgba(255, 255, 255, 0.025);
+  --hover-bg: rgba(255, 255, 255, 0.07);
+  --text: #f3eee6;
+  --text-muted: #aaa3b6;
+  --text-subtle: #8b8499;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(255, 255, 255, 0.28);
+  --frame: rgba(255, 255, 255, 0.16);
+  --accent: #ff7a59;
+  --accent-hover: #ff9473;
+  --accent-2: #ffc46b;
+  --accent-3: #9b7bff;
+  --accent-ink: #ffc46b;
+  --accent-rgb: 255, 122, 89;
+  --accent-2-rgb: 255, 196, 107;
+  --accent-3-rgb: 155, 123, 255;
+  --on-accent: #160d0a;
+  --done-text: #cbbcff;
+  --gradient: linear-gradient(115deg, var(--accent-2) 0%, var(--accent) 45%, var(--accent-3) 100%);
+  --aurora-1: rgba(var(--accent-rgb), 0.16);
+  --aurora-2: rgba(var(--accent-3-rgb), 0.16);
+  --aurora-3: rgba(var(--accent-2-rgb), 0.09);
+  --shadow-color: 0, 0, 0;
+  --shadow-shot: 0 20px 50px -18px rgba(0, 0, 0, 0.9);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Movimiento reducido: duraciones y desplazamientos a cero */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0.01ms; --dur: 0.01ms; --dur-slow: 0.01ms; --dur-enter: 0.01ms; --lift: 0px; --lift-sm: 0px; }
+}
