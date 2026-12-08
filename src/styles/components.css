@@ -17,7 +17,7 @@
 
 /* ---------- Navbar flotante ---------- */
 /* Sticky de alto 0: no ocupa espacio y se queda arriba al hacer scroll (más compatible que fixed). */
-.navbar { position: -webkit-sticky; position: sticky; top: 0; height: 0; z-index: 1000; pointer-events: none; }
+.navbar { position: fixed; position: sticky; top: 0; height: 0; z-index: 1000; pointer-events: none; }
 .nav-inner { pointer-events: auto; position: absolute; top: 14px; left: var(--edge); right: var(--edge); max-width: var(--container); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.4rem 0.45rem 0.4rem 0.85rem; background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow-sm), var(--highlight); }
 .brand { display: flex; align-items: center; gap: 0.6rem; font: 600 1rem var(--font-sans); letter-spacing: -0.02em; white-space: nowrap; }
 .brand img { width: 32px; height: 32px; object-fit: contain; }
