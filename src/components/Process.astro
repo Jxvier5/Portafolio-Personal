@@ -1,14 +1,15 @@
 ---
 import { profile } from "@/content/profile";
 import { t } from "@/lib/i18n";
+import T from "./T.astro";
 ---
 <div class="process">
-  <h3 class="label">{t.process.title}</h3>
+  <h3 class="label"><T v={t.process.title} /></h3>
   <ol>
     {profile.about.proceso.map((s, i) => (
       <li class="pstep" style={`--i:${i}`}>
         <span class="pn" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-        <div><h4>{s.titulo}</h4><p>{s.detalle}</p></div>
+        <div><h4><T v={s.titulo} /></h4><p><T v={s.detalle} /></p></div>
       </li>
     ))}
   </ol>

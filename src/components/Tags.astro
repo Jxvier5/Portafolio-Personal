@@ -1,5 +1,13 @@
 ---
-interface Props { items?: string[]; label?: string }
+import type { Tx } from "@/types/content";
+import { attr } from "@/lib/i18n";
+import T from "./T.astro";
+
+interface Props { items?: Tx[]; label?: Tx }
 const { items = [], label } = Astro.props;
 ---
-{items.length > 0 && <ul class="tags" aria-label={label}>{items.map((i) => <li class="tag">{i}</li>)}</ul>}
+{items.length > 0 && (
+  <ul class="tags" {...(label ? attr("aria-label", label) : {})}>
+    {items.map((i) => <li class="tag"><T v={i} /></li>)}
+  </ul>
+)}

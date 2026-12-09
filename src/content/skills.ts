@@ -1,12 +1,38 @@
 import type { SkillGroup } from "@/types/content";
 
+/** `categoria` e `items` aceptan string (igual en ambos idiomas) o { es, en }. */
 export const skills: SkillGroup[] = [
-  { categoria: "Lenguajes", items: ["Python", "MicroPython", "JavaScript", "TypeScript", "Java", "C#", "PHP", "SQL", "HTML5", "CSS3"] },
-  { categoria: "Frontend y móvil", items: ["React", "React Native", "Expo", "Tailwind CSS", "TanStack Query", "Diseño UI/UX responsivo"] },
-  { categoria: "Backend y APIs", items: ["PHP", "Diseño y consumo de APIs REST"] },
-  { categoria: "Bases de datos y datos", items: ["PostgreSQL", "SQL Server", "MySQL", "MariaDB", "pandas", "Excel"] },
-  { categoria: "QA y seguridad", items: ["Pruebas unitarias, de integración y regresión", "Matrices de trazabilidad", "Validación de entradas", "Autenticación"] },
-  { categoria: "IA y automatización", items: ["Claude (Anthropic)", "Claude Code", "GitHub Copilot", "Automatizaciones"] },
-  { categoria: "DevOps, herramientas e IoT", items: ["Git", "GitHub", "Docker", "Linux", "Shell scripting", "UML", "MQTT", "ESP32"] },
-  { categoria: "Gestión", items: ["Scrum", "Metodologías ágiles y tradicionales (PMBOK)", "Levantamiento de requerimientos", "Casos de uso"] },
+  { categoria: { es: "Lenguajes", en: "Languages" }, items: ["Python", "MicroPython", "JavaScript", "TypeScript", "Java", "C#", "PHP", "SQL", "HTML5", "CSS3"] },
+  {
+    categoria: { es: "Frontend y móvil", en: "Frontend & mobile" },
+    items: ["React", "React Native", "Expo", "Tailwind CSS", "TanStack Query", { es: "Diseño UI/UX responsivo", en: "Responsive UI/UX design" }],
+  },
+  { categoria: { es: "Backend y APIs", en: "Backend & APIs" }, items: ["PHP", { es: "Diseño y consumo de APIs REST", en: "REST API design and consumption" }] },
+  { categoria: { es: "Bases de datos y datos", en: "Databases & data" }, items: ["PostgreSQL", "SQL Server", "MySQL", "MariaDB", "pandas", "Excel"] },
+  {
+    categoria: { es: "QA y seguridad", en: "QA & security" },
+    items: [
+      { es: "Pruebas unitarias, de integración y regresión", en: "Unit, integration and regression testing" },
+      { es: "Matrices de trazabilidad", en: "Traceability matrices" },
+      { es: "Validación de entradas", en: "Input validation" },
+      { es: "Autenticación", en: "Authentication" },
+    ],
+  },
+  {
+    categoria: { es: "IA y automatización", en: "AI & automation" },
+    items: ["Claude (Anthropic)", "Claude Code", "GitHub Copilot", { es: "Automatizaciones", en: "Automations" }],
+  },
+  {
+    categoria: { es: "DevOps, herramientas e IoT", en: "DevOps, tools & IoT" },
+    items: ["Git", "GitHub", "Docker", "Linux", "Shell scripting", "UML", "MQTT", "ESP32"],
+  },
+  {
+    categoria: { es: "Gestión", en: "Management" },
+    items: [
+      "Scrum",
+      { es: "Metodologías ágiles y tradicionales (PMBOK)", en: "Agile and traditional methodologies (PMBOK)" },
+      { es: "Levantamiento de requerimientos", en: "Requirements gathering" },
+      { es: "Casos de uso", en: "Use cases" },
+    ],
+  },
 ];

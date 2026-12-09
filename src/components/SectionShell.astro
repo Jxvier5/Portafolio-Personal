@@ -1,15 +1,18 @@
 ---
-interface Props { id: string; title: string; page: string; tone: string; intro?: string }
+import type { Tx } from "@/types/content";
+import T from "./T.astro";
+
+interface Props { id: string; title: Tx; page: string; tone: string; intro?: Tx }
 const { id, title, page, tone, intro } = Astro.props;
 ---
 <section id={id} class="section tone" data-tone={tone} aria-labelledby={`${id}-t`}>
   <div class="container">
     <div class="rule"></div>
     <header class="section-head">
-      <h2 id={`${id}-t`}>{title}</h2>
+      <h2 id={`${id}-t`}><T v={title} /></h2>
       <span class="mono chip">{page}</span>
     </header>
-    {intro && <p class="intro">{intro}</p>}
+    {intro && <p class="intro"><T v={intro} /></p>}
     <slot />
   </div>
 </section>

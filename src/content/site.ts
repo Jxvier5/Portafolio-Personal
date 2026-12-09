@@ -1,7 +1,7 @@
 /** Datos globales del sitio. */
 export const site = {
   nombre: "Javier Reyes",
-  rol: "Desarrollador de Software",
+  rol: { es: "Desarrollador de Software", en: "Software Developer" },
   anio: 2026,
   correo: "javier.reyes5.pa@gmail.com",
   linkedin: "https://linkedin.com/in/javier-reyes-52babb453",

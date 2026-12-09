@@ -1,43 +1,50 @@
+/** Texto bilingüe: se escribe una sola vez con ambos idiomas, uno junto al otro. */
+export type L = { readonly es: string; readonly en: string };
+/** Texto traducible: un string (igual en ambos idiomas, p. ej. nombres propios) o un par { es, en }. */
+export type Tx = string | L;
+
 /** `src` = carpeta + nombre SIN extensión (ej. "projects/panalogix/dashboard").
  *  Se busca el archivo con cualquier extensión (png, jpg, jpeg, webp, avif, gif, svg).
  *  Si no existe, la imagen se omite sin romper nada. */
-export type Img = { src: string; alt: string; caption?: string };
+export type Img = { src: string; alt: Tx; caption?: Tx };
 
-export type FlowStep = { titulo: string; detalle?: string };
+export type FlowStep = { titulo: Tx; detalle?: Tx };
 
 export type HeroVisual = {
   imagenes?: Img[];
-  flujo?: { titulo: string; pasos: FlowStep[] };
+  flujo?: { titulo: Tx; pasos: FlowStep[] };
 };
 
 /** Bloque numerado p.01, p.02... del detalle. Todo salvo `titulo` es opcional. */
 export type Block = {
-  titulo: string;
+  titulo: Tx;
   /** "mio" = mi contribución · "equipo" = trabajo del equipo. Muestra una etiqueta. */
   autoria?: "mio" | "equipo";
-  texto?: string[];
-  pasos?: { titulo: string; detalle: string }[];
-  puntos?: string[];
-  decisiones?: { titulo: string; detalle: string }[];
+  texto?: Tx[];
+  pasos?: { titulo: Tx; detalle: Tx }[];
+  puntos?: Tx[];
+  decisiones?: { titulo: Tx; detalle: Tx }[];
   imagenes?: Img[];
 };
 
 export type Project = {
   slug: string;
-  nombre: string;
-  resumen: string;
+  nombre: Tx;
+  resumen: Tx;
   /** Imágenes de la tarjeta del Home (1 a 3). */
   showcase?: Img[];
   heroVisual?: HeroVisual;
   repo?: string;
-  meta: { label: string; value: string }[];
-  miStack: string[];
-  stackCompleto?: string[];
+  meta: { label: Tx; value: Tx }[];
+  miStack: Tx[];
+  stackCompleto?: Tx[];
   bloques: Block[];
-  aprendizajes?: string[];
+  aprendizajes?: Tx[];
 };
 
-export type OtherProject = { nombre: string; descripcion: string; stack: string[]; repo?: string };
-export type SkillGroup = { categoria: string; items: string[] };
-export type Checkpoint = { fecha: string; titulo: string; descripcion?: string; actual?: boolean };
-export type NavAction = { id: string; label: string; href?: string };
+export type OtherProject = { nombre: Tx; descripcion: Tx; stack: Tx[]; repo?: string };
+export type SkillGroup = { categoria: Tx; items: Tx[] };
+export type Checkpoint = { fecha: Tx; titulo: Tx; descripcion?: Tx; actual?: boolean };
+
+/** Controles del extremo derecho del Navbar. */
+export type NavAction = { id: "lang" | "theme" };

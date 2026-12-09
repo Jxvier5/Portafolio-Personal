@@ -42,7 +42,7 @@ h3, h4 { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.025
 .brand { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; letter-spacing: 0; }
 .nav-links a { border-radius: var(--radius-pill); transition: background var(--dur-fast) var(--ease), color var(--dur-fast); }
 .nav-links a:hover { background: var(--hover-bg); color: var(--text); }
-.nav-links a.nav-cta { background: var(--gradient); color: var(--on-accent); font-weight: 600; box-shadow: var(--glow); }
+.nav-links a.nav-cta { background: var(--gradient); color: var(--on-accent); font-weight: 600; box-shadow: var(--glow-nav); }
 .nav-links a.nav-cta:hover { background: var(--gradient); filter: brightness(1.08); }
 
 /* ---------- Hero ---------- */

@@ -1,0 +1,8 @@
+---
+import type { Tx } from "@/types/content";
+
+/** Renderiza un texto traducible. Con { es, en } emite ambos y el CSS muestra el del idioma activo. */
+interface Props { v: Tx }
+const { v } = Astro.props;
+---
+{typeof v === "string" ? v : <><span lang="es" data-l="es">{v.es}</span><span lang="en" data-l="en">{v.en}</span></>}

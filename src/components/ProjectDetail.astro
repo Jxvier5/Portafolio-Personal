@@ -1,5 +1,5 @@
 ---
-import { t } from "@/lib/i18n";
+import { t, attr } from "@/lib/i18n";
 import { u } from "@/lib/url";
 import type { RProject } from "@/lib/projects";
 import type { RImg } from "@/lib/images";
@@ -7,6 +7,7 @@ import Button from "./Button.astro";
 import BackLink from "./BackLink.astro";
 import Tags from "./Tags.astro";
 import Showcase from "./Showcase.astro";
+import T from "./T.astro";
 
 interface Props { project: RProject }
 const { project: p } = Astro.props;
@@ -23,22 +24,22 @@ const spans = (im: RImg, i: number, all: RImg[]) =>
 ---
 <div class="tone" data-tone="base">
   <main class="container detail">
-    <BackLink href={u("#proyectos")} class="btn back">← {t.projects.back}</BackLink>
-    <BackLink href={u("#proyectos")} class="btn fab">← {t.projects.others}</BackLink>
+    <BackLink href={u("#proyectos")} class="btn back">← <T v={t.projects.back} /></BackLink>
+    <BackLink href={u("#proyectos")} class="btn fab">← <T v={t.projects.others} /></BackLink>
 
     <section class={`detail-top${hv ? " has-visual" : ""}`}>
       <div>
-        <h1>{p.nombre}</h1>
-        <p class="lead">{p.resumen}</p>
-        {p.miStack.length > 0 && <div class="stack-group"><h2 class="label">{t.projects.myStack}</h2><Tags items={p.miStack} /></div>}
+        <h1><T v={p.nombre} /></h1>
+        <p class="lead"><T v={p.resumen} /></p>
+        {p.miStack.length > 0 && <div class="stack-group"><h2 class="label"><T v={t.projects.myStack} /></h2><Tags items={p.miStack} /></div>}
         {p.stackCompleto && p.stackCompleto.length > 0 && (
           <div class="stack-group">
-            <h2 class="label">{t.projects.systemStack}</h2>
+            <h2 class="label"><T v={t.projects.systemStack} /></h2>
             <Tags items={p.stackCompleto} />
-            <p class="note">{t.projects.stackNote}</p>
+            <p class="note"><T v={t.projects.stackNote} /></p>
           </div>
         )}
-        {p.repo && <div class="btn-row"><Button href={p.repo} external>{t.projects.repo}</Button></div>}
+        {p.repo && <div class="btn-row"><Button href={p.repo} external><T v={t.projects.repo} /></Button></div>}
       </div>
 
       {hv && (
@@ -47,9 +48,9 @@ const spans = (im: RImg, i: number, all: RImg[]) =>
             ? <Showcase images={hv.imagenes} hero />
             : hv.flujo && (
               <>
-                <h2 class="label">{hv.flujo.titulo}</h2>
+                <h2 class="label"><T v={hv.flujo.titulo} /></h2>
                 <ol class="flow">
-                  {hv.flujo.pasos.map((s) => <li><strong>{s.titulo}</strong>{s.detalle && <span>{s.detalle}</span>}</li>)}
+                  {hv.flujo.pasos.map((s) => <li><strong><T v={s.titulo} /></strong>{s.detalle && <span><T v={s.detalle} /></span>}</li>)}
                 </ol>
               </>
             )}
@@ -59,7 +60,7 @@ const spans = (im: RImg, i: number, all: RImg[]) =>
 
     {p.meta.length > 0 && (
       <dl class="meta-row">
-        {p.meta.filter((m) => m.value).map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+        {p.meta.filter((m) => m.value).map((m) => <div><dt><T v={m.label} /></dt><dd><T v={m.value} /></dd></div>)}
       </dl>
     )}
 
@@ -67,28 +68,28 @@ const spans = (im: RImg, i: number, all: RImg[]) =>
       <section class="block">
         <header class="block-head">
           <span class="mono chip">{pn(i + 1)}</span>
-          {b.autoria && <span class={`badge ${b.autoria}`}>{b.autoria === "mio" ? t.projects.mine : t.projects.team}</span>}
-          <h2>{b.titulo}</h2>
+          {b.autoria && <span class={`badge ${b.autoria}`}><T v={b.autoria === "mio" ? t.projects.mine : t.projects.team} /></span>}
+          <h2><T v={b.titulo} /></h2>
         </header>
         <div class="block-body">
-          {b.texto?.map((x) => <p>{x}</p>)}
+          {b.texto?.map((x) => <p><T v={x} /></p>)}
           {b.pasos && b.pasos.length > 0 && (
             <ol class="steps">
               {b.pasos.map((s, n) => (
-                <li class="step reveal"><span class="step-n">{String(n + 1).padStart(2, "0")}</span><h3>{s.titulo}</h3><p>{s.detalle}</p></li>
+                <li class="step reveal"><span class="step-n">{String(n + 1).padStart(2, "0")}</span><h3><T v={s.titulo} /></h3><p><T v={s.detalle} /></p></li>
               ))}
             </ol>
           )}
-          {b.puntos && b.puntos.length > 0 && <ul class="plain-list">{b.puntos.map((x) => <li>{x}</li>)}</ul>}
+          {b.puntos && b.puntos.length > 0 && <ul class="plain-list">{b.puntos.map((x) => <li><T v={x} /></li>)}</ul>}
           {b.decisiones && b.decisiones.length > 0 && (
-            <div class="decisions">{b.decisiones.map((d) => <div class="decision"><h3>{d.titulo}</h3><p>{d.detalle}</p></div>)}</div>
+            <div class="decisions">{b.decisiones.map((d) => <div class="decision"><h3><T v={d.titulo} /></h3><p><T v={d.detalle} /></p></div>)}</div>
           )}
           {b.imagenes.length > 0 && (
             <div class={`shots${portraitGroup(b.imagenes) ? " portrait" : ""}`}>
               {b.imagenes.map((im, k) => (
                 <figure class={`shot${spans(im, k, b.imagenes) && !portraitGroup(b.imagenes) ? " span" : ""}`} style={im.w ? `--nw:${im.w}px` : undefined}>
-                  <img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
-                  {im.caption && <figcaption>{im.caption}</figcaption>}
+                  <img src={im.src} {...attr("alt", im.alt)} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                  {im.caption && <figcaption><T v={im.caption} /></figcaption>}
                 </figure>
               ))}
             </div>
@@ -99,11 +100,11 @@ const spans = (im: RImg, i: number, all: RImg[]) =>
 
     {withGallery && (
       <section class="block">
-        <header class="block-head"><span class="mono chip">{pn(galleryPage)}</span><h2>{t.gallery.title}</h2></header>
+        <header class="block-head"><span class="mono chip">{pn(galleryPage)}</span><h2><T v={t.gallery.title} /></h2></header>
         <div class="block-body">
           <div class={`shots${portraitGroup(p.galeria) ? " portrait" : ""}`}>
             {p.galeria.map((im) => (
-              <figure class="shot"><img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" /><figcaption>{im.caption}</figcaption></figure>
+              <figure class="shot"><img src={im.src} {...attr("alt", im.alt)} width={im.w} height={im.h} loading="lazy" decoding="async" /><figcaption><T v={im.caption!} /></figcaption></figure>
             ))}
           </div>
         </div>
@@ -116,9 +117,9 @@ const spans = (im: RImg, i: number, all: RImg[]) =>
       <div class="container">
         <header class="block-head">
           <span class="mono chip">{pn(learnedPage)}</span>
-          <h2>{t.projects.learned}</h2>
+          <h2><T v={t.projects.learned} /></h2>
         </header>
-        <ul class="plain-list" style="max-width:70ch">{p.aprendizajes.map((x) => <li>{x}</li>)}</ul>
+        <ul class="plain-list" style="max-width:70ch">{p.aprendizajes.map((x) => <li><T v={x} /></li>)}</ul>
       </div>
     </section>
   )}

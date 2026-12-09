@@ -5,6 +5,7 @@ import { t } from "@/lib/i18n";
 import { u } from "@/lib/url";
 import Button from "./Button.astro";
 import CopyButton from "./CopyButton.astro";
+import T from "./T.astro";
 
 const c = profile.heroCard;
 const rows = [
@@ -18,13 +19,13 @@ const [first, ...rest] = site.nombre.split(" ");
 <section class="hero tone" data-tone="base">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="mono chip hero-role">{site.rol}</span>
-      <h1><span>{first}</span><span class="accent-text">{rest.join(" ")}</span></h1>
-      <p class="hero-title">{profile.hero.titulo}</p>
-      <p class="lead">{profile.hero.frase}</p>
+      <span class="mono chip hero-role"><T v={site.rol} /></span>
+      <h1><span>{first}</span>{" "}<span class="accent-text">{rest.join(" ")}</span></h1>
+      <p class="hero-title"><T v={profile.hero.titulo} /></p>
+      <p class="lead"><T v={profile.hero.frase} /></p>
       <div class="btn-row">
-        <Button href={u("#proyectos")} variant="primary">{t.hero.ctaProjects}</Button>
-        <Button href={u("#contacto")}>{t.hero.ctaContact}</Button>
+        <Button href={u("#proyectos")} variant="primary"><T v={t.hero.ctaProjects} /></Button>
+        <Button href={u("#contacto")}><T v={t.hero.ctaContact} /></Button>
       </div>
     </div>
     <aside class="ficha">
@@ -33,11 +34,11 @@ const [first, ...rest] = site.nombre.split(" ");
         <img src={u("logo.png")} alt="" width="52" height="52" />
       </div>
       <dl>
-        {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        {rows.map(([k, v]) => <div><dt><T v={k} /></dt><dd><T v={v} /></dd></div>)}
       </dl>
       <div class="btn-row">
-        <Button href={site.linkedin} external>{t.hero.linkedin}</Button>
-        <Button href={site.github} external>{t.hero.github}</Button>
+        <Button href={site.linkedin} external><T v={t.hero.linkedin} /></Button>
+        <Button href={site.github} external><T v={t.hero.github} /></Button>
         <CopyButton text={site.correo} label={t.hero.email} copied={t.contact.copied} />
       </div>
     </aside>

@@ -1,24 +1,32 @@
 ---
 import { navLinks, navActions } from "@/content/nav";
 import { site } from "@/content/site";
-import { t } from "@/lib/i18n";
+import { attr, t } from "@/lib/i18n";
 import { u } from "@/lib/url";
+import T from "./T.astro";
+import LangToggle from "./LangToggle.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 ---
-<header class="navbar">
+<header class="navbar" popover="manual">
   <div class="nav-inner">
     <a href={u()} class="brand" aria-label={site.nombre}>
       <img src={u("logo.png")} alt="" width="34" height="34" />
       <span>{site.nombre}</span>
     </a>
-    <nav class="nav-links" aria-label={t.nav.aria}>
+    <nav class="nav-links" {...attr("aria-label", t.nav.aria)}>
       {navLinks.map((l, i) => (
-        <a href={u(`#${l.id}`)} class={i === navLinks.length - 1 ? "nav-cta" : undefined}>{l.label}</a>
+        <a href={u(`#${l.id}`)} class={i === navLinks.length - 1 ? "nav-cta" : undefined}><T v={l.label} /></a>
       ))}
     </nav>
     {navActions.length > 0 && (
       <div class="nav-actions">
-        {navActions.map((a) => (a.href ? <a class="btn" href={a.href}>{a.label}</a> : <button class="btn" type="button">{a.label}</button>))}
+        {navActions.map((a) => (a.id === "lang" ? <LangToggle /> : <ThemeToggle />))}
       </div>
     )}
   </div>
 </header>
+<!-- Capa superior del navegador: la barra queda siempre por encima y fija, sin depender de z-index ni de contenedores. -->
+<script is:inline>document.querySelector(".navbar")?.showPopover?.();</script>
+<script>
+  import "@/scripts/prefs";
+</script>

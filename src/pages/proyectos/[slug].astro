@@ -1,6 +1,8 @@
 ---
 import Base from "@/layouts/Base.astro";
 import ProjectDetail from "@/components/ProjectDetail.astro";
+import { site } from "@/content/site";
+import { mapTx } from "@/lib/i18n";
 import { getProject, getProjects } from "@/lib/projects";
 
 export function getStaticPaths() {
@@ -8,6 +10,6 @@ export function getStaticPaths() {
 }
 const project = getProject(Astro.params.slug!)!;
 ---
-<Base title={`${project.nombre} · Javier Reyes`} description={project.resumen}>
+<Base title={mapTx(project.nombre, (n) => `${n} · ${site.nombre}`)} description={project.resumen}>
   <ProjectDetail project={project} />
 </Base>

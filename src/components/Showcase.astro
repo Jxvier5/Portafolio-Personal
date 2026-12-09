@@ -1,5 +1,7 @@
 ---
 import type { RImg } from "@/lib/images";
+import { attr } from "@/lib/i18n";
+
 interface Props { images: RImg[]; hero?: boolean }
 const { images, hero = false } = Astro.props;
 const phones = images.length > 0 && images[0].portrait;
@@ -7,11 +9,11 @@ const phones = images.length > 0 && images[0].portrait;
 {images.length > 0 && (
   hero ? (
     <div class={`sc-hero${phones ? " phones" : ""}`}>
-      {images.map((im) => <figure><img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="eager" decoding="async" /></figure>)}
+      {images.map((im) => <figure><img src={im.src} {...attr("alt", im.alt)} width={im.w} height={im.h} loading="eager" decoding="async" /></figure>)}
     </div>
   ) : (
     <div class={`sc${phones ? " phones" : ""}`}>
-      {images.map((im) => <figure><img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" /></figure>)}
+      {images.map((im) => <figure><img src={im.src} {...attr("alt", im.alt)} width={im.w} height={im.h} loading="lazy" decoding="async" /></figure>)}
     </div>
   )
 )}

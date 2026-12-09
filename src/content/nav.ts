@@ -10,5 +10,5 @@ export const navLinks = [
   { id: "contacto", label: t.nav.contact },
 ];
 
-/** Slot para botones extra (tema, idioma). Vacío por ahora. */
-export const navActions: NavAction[] = [];
+/** Controles del extremo derecho del Navbar, en este orden. */
+export const navActions: NavAction[] = [{ id: "lang" }, { id: "theme" }];

@@ -1,12 +1,16 @@
 ---
-interface Props { text: string; label: string; copied: string; variant?: "primary" | "ghost" }
+import type { Tx } from "@/types/content";
+import T from "./T.astro";
+
+interface Props { text: string; label: Tx; copied: Tx; variant?: "primary" | "ghost" }
 const { text, label, copied, variant = "ghost" } = Astro.props;
 ---
-<button type="button" class={`btn${variant === "primary" ? " btn-primary" : ""}`} data-copy={text} data-label={label} data-copied={copied}>
-  <span aria-live="polite">{label}</span>
+<button type="button" class={`btn${variant === "primary" ? " btn-primary" : ""}`} data-copy={text}>
+  <span class="copy-label"><T v={label} /></span>
+  <span class="copy-done" aria-live="polite"><T v={copied} /></span>
 </button>
 <script>
-  // Único JS del sitio: copiar correo con feedback.
+  // Copia el correo y alterna el estado visual (el CSS muestra "Copiado" y luego vuelve).
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
     if (btn.dataset.bound) return;
     btn.dataset.bound = "1";
@@ -18,14 +22,9 @@ const { text, label, copied, variant = "ghost" } = Astro.props;
         window.location.href = `mailto:${btn.dataset.copy}`;
         return;
       }
-      const span = btn.querySelector("span")!;
-      span.textContent = btn.dataset.copied!;
       btn.classList.add("is-done");
       clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        span.textContent = btn.dataset.label!;
-        btn.classList.remove("is-done");
-      }, 2200);
+      timer = window.setTimeout(() => btn.classList.remove("is-done"), 2200);
     });
   });
 </script>

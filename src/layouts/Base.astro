@@ -8,23 +8,46 @@ import "@/styles/components.css";
 import "@/styles/theme.css";
 import Navbar from "@/components/Navbar.astro";
 import Footer from "@/components/Footer.astro";
-import { t } from "@/lib/i18n";
+import { attr, dataOf, esOf, t } from "@/lib/i18n";
+import { PREFS } from "@/lib/prefs";
 import { u } from "@/lib/url";
+import type { Tx } from "@/types/content";
 
-interface Props { title?: string; description?: string }
+interface Props { title?: Tx; description?: Tx }
 const { title = t.meta.titulo, description = t.meta.descripcion } = Astro.props;
+const { defaults, themeColor } = PREFS;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={defaults.lang} data-lang={defaults.lang} data-theme={defaults.theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f3ec" />
+    <title {...dataOf(title)}>{esOf(title)}</title>
+    <meta name="description" {...attr("content", description)} />
+    <meta name="theme-color" content={themeColor[defaults.theme]} />
     <link rel="icon" href={u("favicon.ico")} sizes="any" />
     <link rel="icon" type="image/png" href={u("favicon.png")} />
     <link rel="apple-touch-icon" href={u("apple-touch-icon.png")} />
+    <!-- Antes del primer pintado: aplica tema e idioma guardados (sin parpadeo). -->
+    <script is:inline define:vars={{ P: PREFS }}>
+      (function () {
+        var d = document.documentElement;
+        function read(key, allowed, fallback) {
+          var v = null;
+          try { v = localStorage.getItem(key); } catch (e) {}
+          return allowed.indexOf(v) > -1 ? v : fallback;
+        }
+        var theme = read(P.storage.theme, P.themes, P.defaults.theme);
+        var lang = read(P.storage.lang, P.langs, P.defaults.lang);
+        d.dataset.theme = theme;
+        d.dataset.lang = lang;
+        d.lang = lang;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = P.themeColor[theme];
+        var title = document.querySelector("title");
+        if (title && title.dataset[lang]) document.title = title.dataset[lang];
+      })();
+    </script>
   </head>
   <body>
     <Navbar />

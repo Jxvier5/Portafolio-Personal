@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import sizeOf from "image-size";
-import type { Img } from "@/types/content";
+import type { Img, Tx } from "@/types/content";
 import { u } from "./url";
 
 /** Formatos aceptados: cualquier imagen común. */
 const EXT = /\.(png|jpe?g|webp|avif|gif|svg)$/i;
 const PUBLIC = path.join(process.cwd(), "public");
 
-export type RImg = { src: string; file: string; alt: string; caption?: string; w?: number; h?: number; portrait: boolean };
+export type RImg = { src: string; file: string; alt: Tx; caption?: Tx; w?: number; h?: number; portrait: boolean };
 
 const dimsCache = new Map<string, { w?: number; h?: number }>();
 function dims(abs: string) {
@@ -30,7 +30,7 @@ export function listImages(dir: string): string[] {
   }
 }
 
-function toR(dir: string, file: string, alt: string, caption?: string): RImg {
+function toR(dir: string, file: string, alt: Tx, caption?: Tx): RImg {  
   const { w, h } = dims(path.join(PUBLIC, dir, file));
   return { src: u(`${dir}/${file}`), file: `${dir}/${file}`, alt, caption, w, h, portrait: !!(w && h && h > w * 1.15) };
 }
