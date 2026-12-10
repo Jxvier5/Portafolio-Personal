@@ -21,7 +21,7 @@ export const tourInPanama: Project = {
       { src: `${dir}/provincia`, alt: { es: "Pantalla de una provincia", en: "Province screen" } },
     ],
   },
-  repo: "https://github.com/Jxvier5/TourIn-Panama-master",
+  repo: "https://github.com/Jxvier5/TourIn-Panama-master.git",
   meta: [
     {
       label: { es: "Mi rol", en: "My role" },
