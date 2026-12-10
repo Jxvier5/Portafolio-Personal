@@ -1,6 +1,6 @@
 # Portafolio · Javier Reyes
 
-Sitio estático hecho con **Astro + TypeScript** y CSS puro.
+Sitio estático hecho con **Astro + TypeScript** y CSS puro. Bilingüe (español / inglés) y con tema claro / oscuro.
 
 ## Correrlo en local
 
@@ -18,13 +18,14 @@ Para GitHub Pages bajo `/nombre-repo`: `BASE_PATH=/nombre-repo npm run build`. E
 
 | Quiero cambiar… | Archivo |
 |---|---|
-| Colores, degradado, sombras, bordes, radios, tipografías (Instrument Serif + Bricolage Grotesque + JetBrains Mono), movimiento y modo oscuro | `src/styles/tokens.css` |
+| Colores, degradado, sombras, bordes, radios, tipografías (Instrument Serif + Bricolage Grotesque + JetBrains Mono), movimiento y tema claro / oscuro | `src/styles/tokens.css` |
 | Cómo se ven los componentes (capa visual: superficies, hover, transiciones) | `src/styles/theme.css` |
-| Layout, tamaños y espaciados de componentes | `src/styles/components.css` |
+| Layout, tamaños y espaciados de componentes (incluidos los controles del Navbar) | `src/styles/components.css` |
 | Nombre, rol, correo, LinkedIn, GitHub, año, "hecho con" | `src/content/site.ts` |
-| Frase del Hero, Sobre mí, tarjeta del Hero, intro de Habilidades, Contacto | `src/content/profile.ts` |
-| Etiquetas de botones y títulos de sección | `src/content/i18n/es.ts` |
-| Enlaces del Navbar / botones extra (tema, idioma) | `src/content/nav.ts` |
+| Frase del Hero, Sobre mí, "Cómo trabajo", tarjeta del Hero, intro de Habilidades, Contacto | `src/content/profile.ts` |
+| Etiquetas de botones, títulos de sección y textos de interfaz (ES y EN) | `src/content/i18n/ui.ts` |
+| Enlaces del Navbar y controles de la derecha (idioma, tema) | `src/content/nav.ts` |
+| Claves de almacenamiento, idioma y tema por defecto, color de la barra del navegador | `src/lib/prefs.ts` |
 | Orden de proyectos (agregar, quitar, reordenar) | `src/content/projects/index.ts` |
 | Contenido de un proyecto | `src/content/projects/<slug>.ts` |
 | Otros proyectos (2.1) | `src/content/other-projects.ts` |
@@ -32,11 +33,25 @@ Para GitHub Pages bajo `/nombre-repo`: `BASE_PATH=/nombre-repo npm run build`. E
 | Trayectoria (`actual: true` destaca el checkpoint) | `src/content/timeline.ts` |
 | Logo y favicon | `public/logo.png`, `public/favicon.png`, `public/favicon.ico`, `public/apple-touch-icon.png` |
 
+## Textos en español e inglés
+
+Todo texto visible se escribe con **ambos idiomas, uno junto al otro**, en el mismo archivo donde vive:
+
+```ts
+titulo: { es: "Sobre mí", en: "About me" }
+```
+
+- Un texto que es igual en los dos idiomas (nombres propios, tecnologías) se escribe como un string normal: `"React"`.
+- Aplica a títulos, descripciones, listas, `meta`, `alt` y `caption` de imágenes, y a los textos de interfaz de `src/content/i18n/ui.ts`.
+- El sitio emite los dos idiomas en el HTML y muestra el activo con CSS (`html[data-lang]`), por eso cambiar de idioma es instantáneo y no hay parpadeo.
+- Los atributos (`alt`, `aria-label`, `<title>`, meta description) se actualizan con un script mínimo (`src/scripts/prefs.ts`).
+- Para añadir un tercer idioma hay que ampliar el tipo `L` (`src/types/content.ts`) y `PREFS.langs` (`src/lib/prefs.ts`).
+
 ## Imágenes de proyectos (cualquier formato)
 
 Cada proyecto usa solo su carpeta `public/projects/<slug>/`. Se aceptan `.png .jpg .jpeg .webp .avif .gif .svg`.
 
-- En los datos se referencia el archivo **sin extensión** (`src: `${dir}/dashboard``): da igual si es `.png` o `.jpeg`.
+- En los datos se referencia el archivo **sin extensión** (``src: `${dir}/dashboard` ``): da igual si es `.png` o `.jpeg`.
 - `showcase` = imágenes de la tarjeta del Home; `heroVisual.imagenes` = primera vista del detalle; `bloques[].imagenes` = dentro de cada bloque (con `caption`).
 - **Galería automática:** cualquier imagen que pongas en la carpeta y no esté referenciada aparece sola en un bloque "Más capturas". Así basta con soltar archivos.
 - Si un archivo no existe, esa imagen se omite sin errores.
@@ -44,7 +59,7 @@ Cada proyecto usa solo su carpeta `public/projects/<slug>/`. Se aceptan `.png .j
 
 ## Agregar un proyecto
 
-1. Copia `src/content/projects/panalogix.ts` a `<nuevo-slug>.ts` y edítalo.
+1. Copia `src/content/projects/panalogix.ts` a `<nuevo-slug>.ts` y edítalo (textos en `{ es, en }`).
 2. Añádelo al arreglo de `src/content/projects/index.ts`.
 3. Crea `public/projects/<nuevo-slug>/` y suelta ahí las imágenes.
 4. La ruta `/proyectos/<nuevo-slug>` se genera sola.
@@ -53,11 +68,12 @@ Cada proyecto usa solo su carpeta `public/projects/<slug>/`. Se aceptan `.png .j
 
 `repo`, `showcase`, `heroVisual`, `stackCompleto`, `aprendizajes`, `autoria`, `texto`, `pasos`, `puntos`, `decisiones` e `imagenes` son opcionales: si están vacíos se omite ese bloque. `autoria: "mio" | "equipo"` muestra la etiqueta que separa tu contribución del trabajo del equipo.
 
-## Preparado para el futuro
+## Idioma y tema
 
-- **Modo oscuro:** todo el color, las sombras y los bordes salen de variables en `tokens.css`, y ya hay un bloque `:root[data-theme="dark"]` (grafito cálido). Para activarlo basta con `document.documentElement.dataset.theme = "dark"` desde un botón en el Navbar (`src/content/nav.ts`).
-- **Navbar:** flex responsivo con un slot `navActions` para añadir botones sin desbordar.
-- **Idiomas:** textos en `src/content/i18n/es.ts`; crea `en.ts` con la misma forma y elígelo en `src/lib/i18n.ts`.
+- **Controles:** el botón de idioma (globo + `ES` / `EN`) y el interruptor de tema están en el extremo derecho del Navbar. Se declaran en `navActions` (`src/content/nav.ts`) y se dibujan con `LangToggle.astro` y `ThemeToggle.astro`.
+- **Persistencia:** la elección se guarda en `localStorage` (`theme` y `lang`) y se aplica con un script mínimo en el `<head>` (`src/layouts/Base.astro`) antes del primer pintado. Por defecto: tema claro e idioma español.
+- **Tema oscuro:** todo el color, las sombras y los bordes salen de variables en `tokens.css`. El bloque `:root[data-theme="dark"]` (grafito cálido) redefine las mismas variables; ningún componente lleva colores propios.
+- **Navbar:** es un `popover="manual"`, así el navegador lo dibuja en su capa superior: siempre fijo y por encima del contenido. Sin soporte de popover funciona igual como barra fija.
 
 ## Capas de estilo y rendimiento
 
