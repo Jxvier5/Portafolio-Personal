@@ -6,8 +6,8 @@ export const profile = {
       en: "Problem solving, built on well-understood requirements.",
     },
     frase: {
-      es: "Desarrollo aplicaciones web y móviles con React y TypeScript, y también prototipos IoT. Busco aportar y seguir creciendo.",
-      en: "I build web and mobile applications with React and TypeScript, as well as IoT prototypes. I want to contribute and keep growing.",
+      es: "Desarrollo sistemas con Python y aplicaciones web y móviles con React y TypeScript, y también prototipos IoT. Busco aportar y seguir creciendo.",
+      en: "I build systems with Python and web and mobile applications with React and TypeScript, as well as IoT prototypes. I want to contribute and keep growing.",
     },
   },
   heroCard: {

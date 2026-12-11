@@ -1,6 +1,6 @@
 # Portafolio · Javier Reyes
 
-Sitio estático hecho con **Astro + TypeScript** y CSS puro. Bilingüe (español / inglés) y con tema claro / oscuro.
+Sitio estático hecho con **Astro + TypeScript** y CSS puro.
 
 ## Correrlo en local
 

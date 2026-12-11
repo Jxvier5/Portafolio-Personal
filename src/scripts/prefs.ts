@@ -27,7 +27,7 @@ function applyLang(lang: Lang) {
   if (title?.dataset[lang]) document.title = title.dataset[lang]!;
 }
 
-// Estado inicial: lo dejó el script del <head> (antes de pintar); aquí solo se sincronizan atributos y aria.
+// Estado inicial
 applyTheme(root.dataset.theme as Theme);
 applyLang(root.dataset.lang as Lang);
 

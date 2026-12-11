@@ -5,9 +5,10 @@ export const skills: SkillGroup[] = [
   { categoria: { es: "Lenguajes", en: "Languages" }, items: ["Python", "MicroPython", "JavaScript", "TypeScript", "Java", "C#", "PHP", "SQL", "HTML5", "CSS3"] },
   {
     categoria: { es: "Frontend y móvil", en: "Frontend & mobile" },
-    items: ["React", "React Native", "Expo", "Tailwind CSS", "TanStack Query", { es: "Diseño UI/UX responsivo", en: "Responsive UI/UX design" }],
+    items: ["React", "React Native", "Expo", "Tailwind CSS", "TanStack Query", "Astro" ,{ es: "Diseño UI/UX responsivo", en: "Responsive UI/UX design" }],
   },
-  { categoria: { es: "Backend y APIs", en: "Backend & APIs" }, items: ["PHP", { es: "Diseño y consumo de APIs REST", en: "REST API design and consumption" }] },
+  { categoria: { es: "Backend y APIs", en: "Backend & APIs" }, 
+    items: ["Python", "TypeScript", "PHP", { es: "Diseño y consumo de APIs REST", en: "REST API design and consumption" }] },
   { categoria: { es: "Bases de datos y datos", en: "Databases & data" }, items: ["PostgreSQL", "SQL Server", "MySQL", "MariaDB", "pandas", "Excel"] },
   {
     categoria: { es: "QA y seguridad", en: "QA & security" },
