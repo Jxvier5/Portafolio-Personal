@@ -1,4 +1,4 @@
-import { projects } from "@/content/projects";
+import { projects } from "@/data/projects";
 import type { Block, Project } from "@/types/content";
 import { leftoverImages, resolveImgs, type RImg } from "./images";
 

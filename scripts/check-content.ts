@@ -1,7 +1,7 @@
 // npm run check → slugs únicos + qué imágenes se encontraron / faltan por proyecto.
 import fs from "node:fs";
 import path from "node:path";
-import { projects } from "../src/content/projects";
+import { projects } from "../src/data/projects";
 
 const EXT = /\.(png|jpe?g|webp|avif|gif|svg)$/i;
 const slugs = projects.map((p) => p.slug);

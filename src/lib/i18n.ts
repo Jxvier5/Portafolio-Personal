@@ -1,7 +1,7 @@
 import type { Tx } from "@/types/content";
 
 /** `t` = diccionario de interfaz (botones, títulos, etiquetas). Se edita en src/content/i18n/ui.ts. */
-export { ui as t } from "@/content/i18n/ui";
+export { ui as t } from "@/data/i18n/ui";
 
 /** Texto en español (el que va en el HTML por defecto). */
 export const esOf = (v: Tx): string => (typeof v === "string" ? v : v.es);
