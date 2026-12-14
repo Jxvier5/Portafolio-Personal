@@ -5,18 +5,20 @@ export const skills: SkillGroup[] = [
   { categoria: { es: "Lenguajes", en: "Languages" }, items: ["Python", "MicroPython", "JavaScript", "TypeScript", "Java", "C#", "PHP", "SQL", "HTML5", "CSS3"] },
   {
     categoria: { es: "Frontend y móvil", en: "Frontend & mobile" },
-    items: ["React", "React Native", "Expo", "Tailwind CSS", "TanStack Query", "Astro" ,{ es: "Diseño UI/UX responsivo", en: "Responsive UI/UX design" }],
+    items: ["React", "React Native", "Expo", "Vite", "Tailwind CSS", "TanStack Query", "Astro", { es: "Diseño UI/UX responsivo", en: "Responsive UI/UX design" }],
   },
-  { categoria: { es: "Backend y APIs", en: "Backend & APIs" }, 
-    items: ["Python", "TypeScript", "PHP", { es: "Diseño y consumo de APIs REST", en: "REST API design and consumption" }] },
-  { categoria: { es: "Bases de datos y datos", en: "Databases & data" }, items: ["PostgreSQL", "SQL Server", "MySQL", "MariaDB", "pandas", "Excel"] },
+  {
+    categoria: { es: "Backend y APIs", en: "Backend & APIs" },
+    items: ["FastAPI", "Python", "TypeScript", "PHP", { es: "Diseño y consumo de APIs REST", en: "REST API design and consumption" }],
+  },
+  { categoria: { es: "Bases de datos y datos", en: "Databases & data" }, items: ["PostgreSQL", "SQL Server", "MySQL", "MariaDB", "SQLAlchemy", "pandas", "Excel"] },
   {
     categoria: { es: "QA y seguridad", en: "QA & security" },
     items: [
       { es: "Pruebas unitarias, de integración y regresión", en: "Unit, integration and regression testing" },
       { es: "Matrices de trazabilidad", en: "Traceability matrices" },
       { es: "Validación de entradas", en: "Input validation" },
-      { es: "Autenticación", en: "Authentication" },
+      { es: "Autenticación JWT y control de roles (RBAC)", en: "JWT authentication & role-based access control (RBAC)" },
     ],
   },
   {

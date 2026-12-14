@@ -6,8 +6,8 @@ export const profile = {
       en: "Problem solving, built on well-understood requirements.",
     },
     frase: {
-      es: "Desarrollo sistemas con Python y aplicaciones web y móviles con React y TypeScript, y también prototipos IoT. Busco aportar y seguir creciendo.",
-      en: "I build systems with Python and web and mobile applications with React and TypeScript, as well as IoT prototypes. I want to contribute and keep growing.",
+      es: "Desarrollo sistemas full-stack con Python y aplicaciones web y móviles con React y TypeScript, además de prototipos IoT. Busco aportar y seguir creciendo.",
+      en: "I build full-stack systems with Python and web and mobile applications with React and TypeScript, as well as IoT prototypes. I want to contribute and keep growing.",
     },
   },
   heroCard: {
@@ -26,12 +26,12 @@ export const profile = {
         en: "Before writing code I like to understand which problem is being solved: I gather requirements, model them with UML and agree on the business rules with the team to reduce ambiguity.",
       },
       {
-        es: "Después construyo con tipado, componentes reutilizables y pruebas básicas, y documento lo que hago para la mantenibilidad y sostenibilidad del software",
-        en: "Then I build with typing, reusable components and basic testing, and I document my work to keep the software maintainable and sustainable.",
+        es: "Después construyo con arquitectura en capas, tipado, componentes reutilizables y validación estricta de datos, documentando cada decisión para mantener el software sostenible.",
+        en: "Then I build with layered architecture, typing, reusable components and strict data validation, documenting every decision to keep the software sustainable.",
       },
       {
-        es: "Mi experiencia viene de proyectos académicos y de equipo: frontend web y móvil, documentación técnica y un prototipo IoT de extremo a extremo.",
-        en: "My experience comes from academic and team projects: web and mobile frontend, technical documentation and an end-to-end IoT prototype.",
+        es: "Mi experiencia combina proyectos personales, académicos y de equipo: sistemas full-stack (APIs REST y bases de datos relacionales), aplicaciones web y móviles, documentación técnica y un prototipo IoT de extremo a extremo.",
+        en: "My experience combines personal, academic and team projects: full-stack systems (REST APIs and relational databases), web and mobile applications, technical documentation and an end-to-end IoT prototype.",
       },
     ],
     proceso: [
@@ -45,11 +45,11 @@ export const profile = {
       },
       {
         titulo: { es: "Código", en: "Code" },
-        detalle: { es: "Componentes tipados y reutilizables.", en: "Typed, reusable components." },
+        detalle: { es: "Arquitectura limpia, componentes tipados y reutilizables.", en: "Clean architecture, typed and reusable components." },
       },
       {
-        titulo: { es: "Pruebas", en: "Testing" },
-        detalle: { es: "Pruebas y validación de entradas.", en: "Tests and input validation." },
+        titulo: { es: "Pruebas y seguridad", en: "Testing & security" },
+        detalle: { es: "Pruebas, control de acceso y validación en servidor.", en: "Tests, access control and server-side validation." },
       },
       {
         titulo: { es: "Documentación", en: "Documentation" },
@@ -68,7 +68,7 @@ export const profile = {
     ],
   },
   skillsIntro: {
-    es: "Herramientas que he usado en algún proyecto",
+    es: "Herramientas que he utilizado en proyectos",
     en: "Tools I have used in projects",
   },
   contact: {
