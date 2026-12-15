@@ -2,6 +2,8 @@
 
 Sitio estático hecho con **Astro + TypeScript** y CSS puro.
 
+**Sitio Desplegado:** [javier-reyes.vercel.app](https://javier-reyes.vercel.app)
+
 ## Correrlo en local
 
 ```bash
