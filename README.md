@@ -26,7 +26,7 @@ Para GitHub Pages bajo `/nombre-repo`: `BASE_PATH=/nombre-repo npm run build`. E
 | Nombre, rol, correo, LinkedIn, GitHub, año, "hecho con" | `src/data/site.ts` |
 | Frase del Hero, Sobre mí, "Cómo trabajo", tarjeta del Hero, intro de Habilidades, Contacto | `src/data/profile.ts` |
 | Etiquetas de botones, títulos de sección y textos de interfaz (ES y EN) | `src/data/i18n/ui.ts` |
-| Enlaces del Navbar y controles de la derecha (idioma, tema) | `src/data/nav.ts` |
+| Enlaces del Navbar y del movil (etiqueta + ícono) controles de la derecha (idioma, tema) | `src/data/nav.ts` |
 | Claves de almacenamiento, idioma y tema por defecto, color de la barra del navegador | `src/lib/prefs.ts` |
 | Orden de proyectos (agregar, quitar, reordenar) | `src/data/projects/index.ts` |
 | Contenido de un proyecto | `src/data/projects/<slug>.ts` |
@@ -72,10 +72,11 @@ Cada proyecto usa solo su carpeta `public/projects/<slug>/`. Se aceptan `.png .j
 
 ## Idioma y tema
 
-- **Controles:** el botón de idioma (globo + `ES` / `EN`) y el interruptor de tema están en el extremo derecho del Navbar. Se declaran en `navActions` (`src/data/nav.ts`) y se dibujan con `LangToggle.astro` y `ThemeToggle.astro`.
+- **Controles:** el botón de idioma (globo + `ES` / `EN`), el interruptor de tema y, solo en móvil, el botón de menú están en el extremo derecho del Navbar. Se declaran en `navActions` (`src/data/nav.ts`) y se dibujan con `LangToggle.astro`, `ThemeToggle.astro` y `MenuToggle.astro`. La etiqueta accesible del botón de menú y del dock está en `src/data/i18n/ui.ts`.
 - **Persistencia:** la elección se guarda en `localStorage` (`theme` y `lang`) y se aplica con un script mínimo en el `<head>` (`src/layouts/Base.astro`) antes del primer pintado. Por defecto: tema claro e idioma español.
 - **Tema oscuro:** todo el color, las sombras y los bordes salen de variables en `tokens.css`. El bloque `:root[data-theme="dark"]` (grafito cálido) redefine las mismas variables; ningún componente lleva colores propios.
 - **Navbar:** es un `popover="manual"`, así el navegador lo dibuja en su capa superior: siempre fijo y por encima del contenido. Sin soporte de popover funciona igual como barra fija.
+- **Menú móvil (≤ 760 px):** el Navbar queda en una sola fila (logo + idioma + tema + hamburguesa) y los enlaces pasan a un dock flotante inferior que se abre y cierra con el botón, al tocar un enlace o con `Esc`. Los enlaces y sus íconos salen de `navLinks` (`src/data/nav.ts`); el comportamiento y el enlace activo están en `src/scripts/dock.ts`; el layout en `components.css` (`.dock`, `.menu-toggle`), la apariencia en `theme.css` y la separación del borde en `--dock-offset` (`tokens.css`).
 
 ## Capas de estilo y rendimiento
 

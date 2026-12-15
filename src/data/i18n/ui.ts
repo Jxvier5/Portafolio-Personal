@@ -14,11 +14,13 @@ export const ui = {
     timeline: { es: "Trayectoria", en: "Journey" },
     contact: { es: "Contacto", en: "Contact" },
     aria: { es: "Navegación principal", en: "Main navigation" },
+    dockAria: { es: "Navegación rápida", en: "Quick navigation" },
   },
   controls: {
     language: { es: "Cambiar idioma", en: "Change language" },
     langCode: { es: "ES", en: "EN" },
     darkMode: { es: "Modo oscuro", en: "Dark mode" },
+    menu: { es: "Menú", en: "Menu" },
   },
   hero: {
     ctaProjects: { es: "Ver proyectos", en: "View projects" },

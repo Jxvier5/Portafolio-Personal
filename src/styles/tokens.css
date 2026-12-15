@@ -85,6 +85,7 @@
   --radius-pill: 999px;
   --container: 1180px;
   --edge: 16px;                 /* margen lateral del navbar flotante */
+    --dock-offset: 14px;          /* separación del dock inferior móvil respecto al borde de la pantalla */
   --btn-pad: 0.8rem 1.25rem;
 
   /* Movimiento (solo transform/opacity/color: ligero) */

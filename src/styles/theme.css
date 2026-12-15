@@ -44,6 +44,12 @@ h3, h4 { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.025
 .nav-links a:hover { background: var(--hover-bg); color: var(--text); }
 .nav-links a.nav-cta { background: var(--gradient); color: var(--on-accent); font-weight: 600; box-shadow: var(--glow-nav); }
 .nav-links a.nav-cta:hover { background: var(--gradient); filter: brightness(1.08); }
+/* Dock inferior (móvil): superficie, borde, sombra, estado activo y aparición suave */
+.dock { border-radius: var(--radius-pill); background: var(--surface-glass-strong); border-color: var(--border-strong); box-shadow: var(--shadow-md), var(--highlight); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s linear var(--dur); }
+.dock.is-open { transition-delay: 0s; }
+.dock a { color: var(--text-muted); transition: color var(--dur-fast), background var(--dur-fast); }
+.dock a:hover { background: var(--hover-bg); color: var(--text); }
+.dock a[aria-current="location"] { color: var(--accent-ink); }
 
 /* ---------- Hero ---------- */
 .hero { background: transparent; }

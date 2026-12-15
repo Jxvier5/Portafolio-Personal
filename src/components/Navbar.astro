@@ -6,6 +6,9 @@ import { u } from "@/lib/url";
 import T from "./T.astro";
 import LangToggle from "./LangToggle.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import MenuToggle from "./MenuToggle.astro";
+
+const actions = { lang: LangToggle, theme: ThemeToggle, menu: MenuToggle };
 ---
 <header class="navbar" popover="manual">
   <div class="nav-inner">
@@ -20,13 +23,26 @@ import ThemeToggle from "./ThemeToggle.astro";
     </nav>
     {navActions.length > 0 && (
       <div class="nav-actions">
-        {navActions.map((a) => (a.id === "lang" ? <LangToggle /> : <ThemeToggle />))}
+        {navActions.map((a) => {
+          const Action = actions[a.id];
+          return <Action />;
+        })}
       </div>
     )}
   </div>
+  <!-- Dock inferior (solo móvil): mismos enlaces de navLinks, con ícono arriba y etiqueta debajo. -->
+  <nav class="dock" id="menu-dock" data-dock {...attr("aria-label", t.nav.dockAria)}>
+    {navLinks.map((l) => (
+      <a href={u(`#${l.id}`)} data-section={l.id}>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.icon} />
+        <span><T v={l.label} /></span>
+      </a>
+    ))}
+  </nav>
 </header>
 <!-- Capa superior del navegador: la barra queda siempre por encima y fija, sin depender de z-index ni de contenedores. -->
 <script is:inline>document.querySelector(".navbar")?.showPopover?.();</script>
 <script>
   import "@/scripts/prefs";
+  import "@/scripts/dock";
 </script>

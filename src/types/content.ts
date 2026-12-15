@@ -47,4 +47,8 @@ export type SkillGroup = { categoria: Tx; items: Tx[] };
 export type Checkpoint = { fecha: Tx; titulo: Tx; descripcion?: Tx; actual?: boolean };
 
 /** Controles del extremo derecho del Navbar. */
-export type NavAction = { id: "lang" | "theme" };
+/** Enlace del Navbar y del dock móvil. `icon` = contenido interno del SVG (viewBox 24, trazo). */
+export type NavLink = { id: string; label: Tx; icon: string };
+
+/** Controles del extremo derecho del Navbar. `menu` = botón hamburguesa (solo visible en móvil). */
+export type NavAction = { id: "lang" | "theme" | "menu" };
