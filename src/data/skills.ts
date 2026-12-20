@@ -9,21 +9,21 @@ export const skills: SkillGroup[] = [
   },
   {
     categoria: { es: "Backend y APIs", en: "Backend & APIs" },
-    items: ["FastAPI", "Python", "TypeScript", "PHP", { es: "Diseño y consumo de APIs REST", en: "REST API design and consumption" }],
+    items: ["FastAPI", { es: "Diseño y consumo de APIs REST", en: "REST API design and consumption" }],
   },
   { categoria: { es: "Bases de datos y datos", en: "Databases & data" }, items: ["PostgreSQL", "SQL Server", "MySQL", "MariaDB", "SQLAlchemy", "pandas", "Excel"] },
   {
     categoria: { es: "QA y seguridad", en: "QA & security" },
     items: [
-      { es: "Pruebas unitarias, de integración y regresión", en: "Unit, integration and regression testing" },
+      { es: "Pruebas unitarias, de integración y regresión (pytest)", en: "Unit, integration and regression testing (pytest)" },
       { es: "Matrices de trazabilidad", en: "Traceability matrices" },
-      { es: "Validación de entradas", en: "Input validation" },
+      { es: "Validación de entradas y esquemas (Pydantic v2)", en: "Input and schema validation (Pydantic v2)" },
       { es: "Autenticación JWT y control de roles (RBAC)", en: "JWT authentication & role-based access control (RBAC)" },
     ],
   },
   {
     categoria: { es: "IA y automatización", en: "AI & automation" },
-    items: ["Claude (Anthropic)", "Claude Code", "GitHub Copilot", { es: "Automatizaciones", en: "Automations" }],
+    items: ["Claude (Anthropic)", "Claude Code", "GitHub Copilot", "Gemini API (google-genai)", { es: "Automatizaciones", en: "Automations" }],
   },
   {
     categoria: { es: "DevOps, herramientas e IoT", en: "DevOps, tools & IoT" },

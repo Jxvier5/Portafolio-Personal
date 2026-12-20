@@ -6,8 +6,8 @@ export const profile = {
       en: "Problem solving, built on well-understood requirements.",
     },
     frase: {
-      es: "Desarrollo sistemas full-stack con Python y aplicaciones web y móviles con React y TypeScript, además de prototipos IoT. Busco aportar y seguir creciendo.",
-      en: "I build full-stack systems with Python and web and mobile applications with React and TypeScript, as well as IoT prototypes. I want to contribute and keep growing.",
+      es: "Desarrollo sistemas full-stack y servicios de validación/auditoría con Python y FastAPI, aplicaciones web y móviles con React y TypeScript, además de prototipos IoT.",
+      en: "I build full-stack systems and validation/audit services with Python and FastAPI, web and mobile apps with React and TypeScript, as well as IoT prototypes.",
     },
   },
   heroCard: {
@@ -26,12 +26,12 @@ export const profile = {
         en: "Before writing code I like to understand which problem is being solved: I gather requirements, model them with UML and agree on the business rules with the team to reduce ambiguity.",
       },
       {
-        es: "Después construyo con arquitectura en capas, tipado, componentes reutilizables y validación estricta de datos, documentando cada decisión para mantener el software sostenible.",
-        en: "Then I build with layered architecture, typing, reusable components and strict data validation, documenting every decision to keep the software sustainable.",
+        es: "Después construyo con arquitectura en capas, tipado, validación estricta y trazabilidad verificable, documentando cada decisión para mantener el software sostenible.",
+        en: "Then I build with layered architecture, typing, strict validation and verifiable traceability, documenting every decision to keep the software sustainable.",
       },
       {
-        es: "Mi experiencia combina proyectos personales, académicos y de equipo: sistemas full-stack (APIs REST y bases de datos relacionales), aplicaciones web y móviles, documentación técnica y un prototipo IoT de extremo a extremo.",
-        en: "My experience combines personal, academic and team projects: full-stack systems (REST APIs and relational databases), web and mobile applications, technical documentation and an end-to-end IoT prototype.",
+        es: "Mi experiencia combina proyectos personales, académicos y de equipo: microservicios de auditoría y QA, sistemas full-stack (APIs REST y SQL), apps móviles y prototipos IoT.",
+        en: "My experience combines personal, academic and team projects: audit and QA microservices, full-stack systems (REST APIs and SQL), mobile apps and IoT prototypes.",
       },
     ],
     proceso: [
@@ -45,11 +45,11 @@ export const profile = {
       },
       {
         titulo: { es: "Código", en: "Code" },
-        detalle: { es: "Arquitectura limpia, componentes tipados y reutilizables.", en: "Clean architecture, typed and reusable components." },
+        detalle: { es: "Arquitectura limpia, tipado y separación de responsabilidades.", en: "Clean architecture, typing and separation of concerns." },
       },
       {
         titulo: { es: "Pruebas y seguridad", en: "Testing & security" },
-        detalle: { es: "Pruebas, control de acceso y validación en servidor.", en: "Tests, access control and server-side validation." },
+        detalle: { es: "Pruebas automatizadas, control de acceso y validación en servidor.", en: "Automated tests, access control and server-side validation." },
       },
       {
         titulo: { es: "Documentación", en: "Documentation" },
@@ -58,8 +58,8 @@ export const profile = {
     ],
     contexto: [
       {
-        es: "Cursando el último año de la Licenciatura en Desarrollo y Gestión de Software en la UTP.",
-        en: "In the final year of my B.Sc. in Software Development and Management at UTP.",
+        es: "Egresado / cierre de ciclo de la Licenciatura en Desarrollo y Gestión de Software en la UTP.",
+        en: "B.Sc. in Software Development and Management graduate / final term at UTP.",
       },
       {
         es: "Preparando la certificación CAPM del PMI para complementar la parte técnica con gestión de proyectos.",
