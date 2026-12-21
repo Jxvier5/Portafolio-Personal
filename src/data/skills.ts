@@ -15,9 +15,9 @@ export const skills: SkillGroup[] = [
   {
     categoria: { es: "QA y seguridad", en: "QA & security" },
     items: [
+      { es: "Validación de entradas y esquemas (Pydantic v2)", en: "Input and schema validation (Pydantic v2)" },
       { es: "Pruebas unitarias, de integración y regresión (pytest)", en: "Unit, integration and regression testing (pytest)" },
       { es: "Matrices de trazabilidad", en: "Traceability matrices" },
-      { es: "Validación de entradas y esquemas (Pydantic v2)", en: "Input and schema validation (Pydantic v2)" },
       { es: "Autenticación JWT y control de roles (RBAC)", en: "JWT authentication & role-based access control (RBAC)" },
     ],
   },
