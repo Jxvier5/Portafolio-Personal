@@ -56,7 +56,7 @@
   --done-border: rgba(var(--accent-rgb), 0.45);
   --done-text: #991b1b;
   --ring: rgba(var(--accent-rgb), 0.45);
-  --gradient: linear-gradient(115deg, #111111 0%, #c81e1ed8 50%, #111111 100%);
+  --gradient: linear-gradient(115deg, #111111 0%, #c81e1ee8 50%, #111111 100%);
   --gradient-border: linear-gradient(140deg, rgba(var(--accent-rgb), 0.55), rgba(var(--accent-3-rgb), 0.25) 45%, rgba(var(--accent-rgb), 0.5));
 
   /* Fondo con auroras (estático: sin animación) */
