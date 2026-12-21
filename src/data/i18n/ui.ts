@@ -54,8 +54,8 @@ export const ui = {
     mine: { es: "Mi contribución", en: "My contribution" },
     team: { es: "Trabajo del equipo", en: "Team work" },
     stackNote: {
-      es: "Tecnologías del sistema completo; no todas fueron desarrolladas por mí.",
-      en: "Technologies of the full system; I did not build all of them.",
+      es: "Tecnologías del sistema completo.",
+      en: "Technologies of the full system.",
     },
     notFoundTitle: { es: "Proyecto no encontrado", en: "Project not found" },
     notFoundText: {
