@@ -9,19 +9,19 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --display-style: normal;      
 
-  /* Lienzo y superficies (neutros cálidos) */
-  --canvas: #f7f3ec;
-  --canvas-alt: #f1ebe1;
+  /* Lienzo y superficies */
+  --canvas: #f8f2f1;
+  --canvas-alt: #f2e8e6;
   --tone-mix: 80%;              /* cuánto tapa cada sección al fondo con aurora */
-  --surface: rgba(255, 255, 255, 0.6);
-  --surface-solid: #fffdf9;
-  --surface-hover: rgba(255, 255, 255, 0.9);
-  --surface-glass: rgba(255, 253, 249, 0.92);
-  --surface-glass-strong: rgba(255, 253, 249, 0.94);
-  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
-  --media-bg: #f3ede4;
-  --chip-bg: rgba(255, 255, 255, 0.5);
-  --hover-bg: rgba(30, 20, 40, 0.05);
+  --surface: rgba(255, 252, 251, 0.62);
+  --surface-solid: #fffcfb;
+  --surface-hover: rgba(255, 252, 251, 0.92);
+  --surface-glass: rgba(255, 252, 251, 0.92);
+  --surface-glass-strong: rgba(255, 252, 251, 0.95);
+  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 252, 251, 0.42));
+  --media-bg: #f3eae8;
+  --chip-bg: rgba(255, 252, 251, 0.54);
+  --hover-bg: rgba(42, 20, 24, 0.05);
 
   /* Texto */
   --text: #1e1a24;
@@ -45,7 +45,7 @@
   --accent-hover: #a81616;
   --accent-2: #e04848;
   --accent-3: #2b2531;
-  --accent-ink: #b91c1c;                 /* rojo legible para micro-texto (contraste AA) */
+  --accent-ink: #b91c1c;                 /* micro-texto */
   --accent-rgb: 200, 30, 30;
   --accent-2-rgb: 224, 72, 72;
   --accent-3-rgb: 43, 37, 49;
@@ -56,7 +56,7 @@
   --done-border: rgba(var(--accent-rgb), 0.45);
   --done-text: #991b1b;
   --ring: rgba(var(--accent-rgb), 0.45);
-  --gradient: linear-gradient(115deg, #111111 0%, #c81e1e 50%, #111111 100%);
+  --gradient: linear-gradient(115deg, #111111 0%, #c81e1ed8 50%, #111111 100%);
   --gradient-border: linear-gradient(140deg, rgba(var(--accent-rgb), 0.55), rgba(var(--accent-3-rgb), 0.25) 45%, rgba(var(--accent-rgb), 0.5));
 
   /* Fondo con auroras (estático: sin animación) */
@@ -88,7 +88,7 @@
     --dock-offset: 14px;          /* separación del dock inferior móvil respecto al borde de la pantalla */
   --btn-pad: 0.8rem 1.25rem;
 
-  /* Movimiento (solo transform/opacity/color: ligero) */
+  /* Movimiento */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 0.25s;
   --dur: 0.4s;
@@ -98,11 +98,11 @@
   --lift-sm: -2px;
 }
 
-/* Variación tonal por sección (mismo estilo, solo cambia el lienzo) */
+/* Variación tonal por sección */
 [data-tone="base"] { --bg: var(--canvas); }
 [data-tone="alt"] { --bg: var(--canvas-alt); }
 
-/* Tema oscuro: grafito cálido, misma jerarquía */
+/* Tema oscuro */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --canvas: #0d0c12;
