@@ -14,14 +14,12 @@ export const cafeAroma: Project = {
   },
   showcase: [
     { src: `${dir}/landing`, alt: { es: "Página de inicio", en: "Home page" } },
-    { src: `${dir}/menu`, alt: { es: "Menú de productos", en: "Product menu" } },
-    { src: `${dir}/dashboard`, alt: { es: "Cola de pedidos del personal", en: "Staff order queue" } },
+    { src: `${dir}/panel-admin`, alt: { es: "Cola de pedidos del personal", en: "Staff order queue" } },
   ],
   heroVisual: {
     imagenes: [
-      { src: `${dir}/landing`, alt: { es: "Página de inicio", en: "Home page" } },
-      { src: `${dir}/menu`, alt: { es: "Menú de productos", en: "Product menu" } },
-      { src: `${dir}/dashboard`, alt: { es: "Cola de pedidos del personal", en: "Staff order queue" } },
+      { src: `${dir}/login`, alt: { es: "Login", en: "Login" } },
+      { src: `${dir}/panel-admin`, alt: { es: "Cola de pedidos del personal", en: "Staff order queue" } },
     ],
   },
   repo: "https://github.com/Jxvier5/cafe-aroma.git",
@@ -107,7 +105,7 @@ export const cafeAroma: Project = {
         {
           src: `${dir}/menu`,
           alt: { es: "Menú de productos", en: "Product menu" },
-          caption: { es: "Menú con categorías, búsqueda y tarjetas circulares.", en: "Menu with categories, search and circular cards." },
+          caption: { es: "Menú con categorías y búsqueda, desde web.", en: "Menu with categories and search, from web." },
         },
         {
           src: `${dir}/producto-notas`,
