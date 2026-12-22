@@ -31,7 +31,6 @@ const [first, ...rest] = site.nombre.split(" ");
     <aside class="ficha">
       <div class="ficha-top">
         <span class="label">{site.nombre}</span>
-        <img src={u("logo.png")} alt="" width="52" height="52" />
       </div>
       <dl>
         {rows.map(([k, v]) => <div><dt><T v={k} /></dt><dd><T v={v} /></dd></div>)}
