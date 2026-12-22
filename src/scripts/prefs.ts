@@ -31,6 +31,22 @@ function applyLang(lang: Lang) {
 applyTheme(root.dataset.theme as Theme);
 applyLang(root.dataset.lang as Lang);
 
+// Restaurar la página tal como quedó (bfcache)
+const read = <T extends string>(key: string, allowed: readonly T[]) => {
+  try {
+    const value = localStorage.getItem(key);
+    return allowed.find((option) => option === value);
+  } catch {
+    return undefined;
+  }
+};
+
+window.addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  applyTheme(read(PREFS.storage.theme, PREFS.themes) ?? (root.dataset.theme as Theme));
+  applyLang(read(PREFS.storage.lang, PREFS.langs) ?? (root.dataset.lang as Lang));
+});
+
 document.querySelectorAll("[data-theme-toggle]").forEach((btn) =>
   btn.addEventListener("click", () => {
     const next: Theme = root.dataset.theme === "dark" ? "light" : "dark";
